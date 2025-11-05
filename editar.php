@@ -166,5 +166,5 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <a href="index.php">← Voltar para a lista de produtos</a>
     
 
-</div> </body>
-</html>
+</div> 
+<?php include 'rodape.php'; ?>

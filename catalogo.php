@@ -81,54 +81,98 @@ if (!$resultado) {
     die("Erro na consulta: " . mysqli_error($conn));
 }
 
+
+// Inclui o cabeçalho público (sem autenticação)
+include 'cabecalho_publico.php';
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Catálogo de Produtos</title>
-    <link rel="stylesheet" href="estilo.css">
-    </head>
-<body class="pagina-catalogo"> <?php // include 'cabecalho.php'; ?>
-<div class="conteudo"> <div class="topo-catalogo">
-        <h1>Catálogo de Produtos - Distribuidora Estrela Real</h1>
-        <a href="index.php" class="btn-geral">Voltar para Home</a> </div>
+<div class="conteudo">
+    <h1>Catálogo de Produtos</h1>
 
-    <form method="GET" action="catalogo.php" class="filtros">
-        <input type="text" name="busca" placeholder="Buscar produto" value="<?php echo isset($_GET['busca']) ? htmlspecialchars($_GET['busca']) : ''; ?>">
+    <!-- FORMULÁRIO DE FILTROS -->
+    <form method="GET" action="catalogo.php" class="catalogo-filter-form">
+        
+        <div class="form-row">
+            <label for="busca">Buscar produto:</label>
+            <input type="text" 
+                   name="busca" 
+                   id="busca"
+                   placeholder="Digite o nome do produto..." 
+                   value="<?php echo isset($_GET['busca']) ? htmlspecialchars($_GET['busca']) : ''; ?>">
+        </div>
 
-        <select name="categoria">
-            <option value="">Todas as Categorias</option>
-            <?php
-            $queryCategorias = mysqli_query($conn, "SELECT id, nome FROM categorias ORDER BY nome ASC");
-            if ($queryCategorias) { // Verifica se a consulta de categorias foi bem sucedida
-                 while($cat = mysqli_fetch_assoc($queryCategorias)):
-                    $selected = (isset($_GET['categoria']) && $_GET['categoria'] == $cat['id']) ? 'selected' : '';
+        <div class="form-row">
+            <label for="categoria">Categoria:</label>
+            <select name="categoria" id="categoria">
+                <option value="">Todas as Categorias</option>
+                <?php
+                $queryCategorias = mysqli_query($conn, "SELECT id, nome FROM categorias WHERE ativo = 1 ORDER BY nome ASC");
+                if ($queryCategorias) {
+                     while($cat = mysqli_fetch_assoc($queryCategorias)):
+                        $selected = (isset($_GET['categoria']) && $_GET['categoria'] == $cat['id']) ? 'selected' : '';
+                    ?>
+                        <option value="<?php echo $cat['id']; ?>" <?php echo $selected; ?>>
+                            <?php echo htmlspecialchars($cat['nome']); ?>
+                        </option>
+                    <?php endwhile;
+                } else {
+                     echo "<option value=''>Erro ao carregar categorias</option>";
+                }
                 ?>
-                    <option value="<?php echo $cat['id']; ?>" <?php echo $selected; ?>>
-                        <?php echo htmlspecialchars($cat['nome']); ?>
-                    </option>
-                <?php endwhile;
-            } else {
-                 echo "<option value=''>Erro ao carregar categorias</option>";
-            }
-            ?>
-        </select>
+            </select>
+        </div>
 
-        <input type="text" name="preco_min" placeholder="Preço mínimo" value="<?php echo isset($_GET['preco_min']) ? htmlspecialchars($_GET['preco_min']) : ''; ?>">
-        <input type="text" name="preco_max" placeholder="Preço máximo" value="<?php echo isset($_GET['preco_max']) ? htmlspecialchars($_GET['preco_max']) : ''; ?>">
+        <div class="form-row linha-horizontal">
+            <div>
+                <label for="preco_min">Preço mínimo:</label>
+                <input type="number" 
+                       name="preco_min" 
+                       id="preco_min"
+                       step="0.01"
+                       placeholder="R$ 0,00" 
+                       value="<?php echo isset($_GET['preco_min']) ? htmlspecialchars($_GET['preco_min']) : ''; ?>">
+            </div>
+            <div>
+                <label for="preco_max">Preço máximo:</label>
+                <input type="number" 
+                       name="preco_max" 
+                       id="preco_max"
+                       step="0.01"
+                       placeholder="R$ 999,99" 
+                       value="<?php echo isset($_GET['preco_max']) ? htmlspecialchars($_GET['preco_max']) : ''; ?>">
+            </div>
+        </div>
 
-        <select name="ordenar">
-            <option value="">Ordenar</option>
-            <option value="nome_az" <?php echo (isset($_GET['ordenar']) && $_GET['ordenar'] == 'nome_az') ? 'selected' : ''; ?>>Nome A-Z</option>
-            <option value="nome_za" <?php echo (isset($_GET['ordenar']) && $_GET['ordenar'] == 'nome_za') ? 'selected' : ''; ?>>Nome Z-A</option>
-            <option value="preco_menor" <?php echo (isset($_GET['ordenar']) && $_GET['ordenar'] == 'preco_menor') ? 'selected' : ''; ?>>Preço Menor → Maior</option>
-            <option value="preco_maior" <?php echo (isset($_GET['ordenar']) && $_GET['ordenar'] == 'preco_maior') ? 'selected' : ''; ?>>Preço Maior → Menor</option>
-        </select>
+        <div class="form-row">
+            <label for="ordenar">Ordenar por:</label>
+            <select name="ordenar" id="ordenar">
+                <option value="">Padrão</option>
+                <option value="nome_az" <?php echo (isset($_GET['ordenar']) && $_GET['ordenar'] == 'nome_az') ? 'selected' : ''; ?>>Nome (A → Z)</option>
+                <option value="nome_za" <?php echo (isset($_GET['ordenar']) && $_GET['ordenar'] == 'nome_za') ? 'selected' : ''; ?>>Nome (Z → A)</option>
+                <option value="preco_menor" <?php echo (isset($_GET['ordenar']) && $_GET['ordenar'] == 'preco_menor') ? 'selected' : ''; ?>>Menor Preço</option>
+                <option value="preco_maior" <?php echo (isset($_GET['ordenar']) && $_GET['ordenar'] == 'preco_maior') ? 'selected' : ''; ?>>Maior Preço</option>
+            </select>
+        </div>
 
-        <button type="submit">Buscar</button>
+        <div class="form-row form-buttons-row">
+            <input type="submit" value="Filtrar Produtos">
+            <a href="catalogo.php">Limpar Filtros</a>
+        </div>
     </form>
 
+    <!-- CONTADOR DE RESULTADOS -->
+    <?php 
+    $total_produtos = mysqli_num_rows($resultado);
+    $tem_filtros = !empty($_GET['busca']) || !empty($_GET['categoria']) || !empty($_GET['preco_min']) || !empty($_GET['preco_max']) || !empty($_GET['ordenar']);
+    ?>
+    <div class="contador-resultados">
+        <?php if ($tem_filtros): ?>
+            <p>📦 <strong><?php echo $total_produtos; ?></strong> produto(s) encontrado(s) com os filtros aplicados</p>
+        <?php else: ?>
+            <p>📦 Exibindo <strong><?php echo $total_produtos; ?></strong> produto(s) disponíveis</p>
+        <?php endif; ?>
+    </div>
+
+    <!-- GRID DE PRODUTOS -->
     <div class="produtos">
     <?php if (mysqli_num_rows($resultado) > 0): ?>
         <?php while($produto = mysqli_fetch_assoc($resultado)): ?>
@@ -169,7 +213,8 @@ if (!$resultado) {
     <?php else: ?>
         <p>Nenhum produto encontrado com os filtros aplicados.</p>
     <?php endif; ?>
-    </div>
+    </div> <!-- Fecha .produtos -->
 
-</div> </body>
-</html>
+</div> <!-- Fecha .conteudo -->
+
+<?php include 'rodape.php'; ?>

@@ -8,12 +8,24 @@ body {
     background-color: #ffffff;
     color: #2c3e50;
     margin: 0;
-    padding-top: 90px; /* Espaço para o cabeçalho fixo */
+    padding-top: 180px; /* Ajustado: 60px (barra acessibilidade) + 120px (header com menu) */
 }
 
 h1, h2 {
     color: #2c3e50;
-    margin-left: 5%;
+    margin-left: 0; /* Centralizado */
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+h2 {
+    font-size: 22px;
 }
 
 a {
@@ -27,44 +39,93 @@ a:hover {
     text-decoration: underline;
 }
 
+/* Links "Voltar" - estilo de botão */
+a.btn-voltar,
+.conteudo > a:not(table a) {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 10px 24px;
+    background-color: #6c757d;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+a.btn-voltar:hover,
+.conteudo > a:not(table a):hover {
+    background-color: #5a6268;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(108,117,125,0.3);
+    text-decoration: none;
+}
+
 /* Estilos gerais para inputs, selects e textareas */
 input[type="text"],
 input[type="number"],
 input[type="email"],
 input[type="password"],
+input[type="file"],
 textarea,
 select {
     width: 100%;
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+    padding: 10px 14px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
     box-sizing: border-box;
     margin-top: 0;
-    margin-bottom: 0; /* Margens controladas pelas divs .form-row */
+    margin-bottom: 0;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+/* Focus nos campos */
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="file"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+    outline: none;
+    transform: translateY(-1px);
 }
 
 /* Estilo geral para labels */
 label {
     display: block;
-    margin-bottom: 5px; /* Espaço entre o label e o campo abaixo */
-    font-weight: bold;
-    color: #2c3e50;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 13px;
 }
 
 /* Estilo geral para botões submit */
-input[type="submit"] {
-    background-color: #2c3e50;
+input[type="submit"],
+button[type="submit"] {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
     color: white;
     border: none;
-    padding: 10px 20px;
+    padding: 11px 28px;
     cursor: pointer;
-    border-radius: 4px;
-    font-weight: bold;
-    margin-right: 10px; /* Espaço padrão à direita de botões submit */
+    border-radius: 6px;
+    font-weight: 600;
+    margin-right: 10px;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(52,152,219,0.3);
+    transition: all 0.3s ease;
 }
 
-input[type="submit"]:hover {
-    background-color: #1a252f;
+input[type="submit"]:hover,
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(52,152,219,0.4);
 }
 
 
@@ -75,16 +136,18 @@ input[type="submit"]:hover {
 
 .topo {
     position: fixed;
-    top: 0;
+    top: 60px; /* Posicionado abaixo da barra de acessibilidade */
     left: 0;
     right: 0;
-    background-color: #2c3e50;
+    /* Gradiente sutil de azul escuro */
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
     color: white;
-    padding: 15px 0; /* Padding vertical */
+    padding: 20px 0;
     z-index: 1000;
-    box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
-    border-radius: 0 !important;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.3); /* Sombra mais pronunciada */
+    border-bottom: 3px solid #3498db; /* Borda azul no bottom */
 }
+
 
 .topo-conteudo {
     width: 100%;
@@ -103,57 +166,110 @@ input[type="submit"]:hover {
 }
 
 .topo .titulo {
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: 700; /* Mais bold */
+    margin-bottom: 10px;
+    letter-spacing: 0.5px; /* Espaçamento entre letras */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Sombra no texto */
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
+
+/* Ícone decorativo antes do título (opcional) */
+.topo .titulo::before {
+    content: '🍬'; /* Emoji de doce */
+    font-size: 28px;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.4));
+}
+
 
 .menu {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 20px; /* Gap um pouco maior */
 }
 
 .menu a {
     color: #ecf0f1;
     text-decoration: none;
-    font-weight: normal;
+    font-weight: 500; /* Semi-bold */
     font-size: 15px;
+    padding: 8px 16px; /* Padding para área clicável */
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    position: relative;
 }
+
+.menu a:hover {
+    background-color: rgba(255,255,255,0.1); /* Fundo sutil no hover */
+    color: #3498db; /* Azul claro no hover */
+    transform: translateY(-2px); /* Levanta um pouco */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Linha decorativa embaixo do link ativo/hover */
+.menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%;
+    height: 2px;
+    background-color: #3498db;
+    transition: transform 0.3s ease;
+}
+
+.menu a:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
 
 .usuario {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-    min-width: 120px;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    min-width: 180px;
+    white-space: nowrap;
 }
 
 .usuario span {
-    font-size: 14px;
-    word-break: break-word;
-    text-align: right;
+    font-size: 15px;
+    font-weight: 500;
+    color: #ecf0f1;
 }
 
 .usuario a.sair {
-    background-color: #e74c3c;
-    padding: 6px 14px;
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    padding: 10px 20px;
     border-radius: 6px;
     color: white;
     text-decoration: none;
-    font-weight: bold;
-    font-size: 13px;
-    box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0px 3px 8px rgba(231,76,60,0.4);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    display: inline-block;
+    text-align: center;
 }
 
 .usuario a.sair:hover {
-    background-color: #c0392b;
-    box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #c0392b 0%, #a93226 100%);
+    box-shadow: 0px 6px 12px rgba(231,76,60,0.6);
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.2);
 }
+
 
 /* Responsive para telas menores - Cabeçalho */
 @media (max-width: 600px) {
+    body {
+        padding-top: 220px; /* Mais espaço para mobile onde o header quebra */
+    }
+    
     .topo-conteudo {
         flex-direction: column;
         align-items: flex-start;
@@ -167,6 +283,9 @@ input[type="submit"]:hover {
         align-items: flex-start;
         margin-top: 15px;
         min-width: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
     .usuario span {
         text-align: left;
@@ -193,16 +312,16 @@ input[type="submit"]:hover {
 /* Estilos para formulários em geral (cadastro, edição, etc.) */
 /* =============================== */
 
-/* Estilo geral para blocos de formulário */
+/* Estilo geral para blocos de formulário - Modernizado */
 form {
     margin-bottom: 20px;
-    background-color: #f9f9f9;
-    padding: 15px; /* Padding interno */
-    border-radius: 8px;
-    box-shadow: 0 0 5px #ddd;
-    max-width: 650px; /* Largura máxima */
-    margin: 0 auto 20px auto; /* Centraliza por padrão */
-    margin-left: 5%
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    max-width: 600px; /* Compacto como os filtros */
+    margin: 0 auto 20px auto; /* Centraliza */
+    border: none;
 }
 
 /* Estilo para cada linha (div.form-row) dentro de QUALQUER formulário */
@@ -213,13 +332,20 @@ form .form-row {
 /* A última linha (botões) tem um espaçamento diferente */
 form .form-buttons-row {
     margin-top: 20px; /* Espaço antes dos botões */
-    /* text-align: center; */
+    padding-top: 18px;
+    border-top: 1px solid #dee2e6;
+    text-align: center; /* Centraliza botões */
 }
 
 
 /* =============================== */
 /* Página: Login (login.php) */
 /* Estilos específicos para a tela de login */
+/* =============================== */
+
+/* =============================== */
+/* Página de Login */
+/* Visual limpo e profissional */
 /* =============================== */
 
 body.login {
@@ -230,100 +356,405 @@ body.login {
     align-items: center;
     justify-content: center;
     font-family: Arial, sans-serif;
-    background-color: #f9f9f9;
+    background-color: #ffffff;
+    overflow: auto;
 }
 
-.login-container {
+.login-box {
     background-color: #ffffff;
-    padding: 40px 30px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
+    margin: 20px;
     box-sizing: border-box;
+    border: 1px solid #e9ecef;
+}
+
+.login-box h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 10px 0;
     text-align: center;
 }
 
-.login-container form { /* Estilo específico do formulário de login */
-    display: flex;
-    flex-direction: column;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    box-shadow: none;
-    background-color: transparent;
-}
-
-.login-container input[type="email"],
-.login-container input[type="password"] {
-    padding: 12px 10px;
-    margin-bottom: 20px;
+.login-subtitulo {
     font-size: 14px;
+    color: #7f8c8d;
+    margin: 0 0 30px 0;
+    text-align: center;
+    font-weight: 500;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #e9ecef;
 }
 
-.login-container input[type="submit"] { /* Estilo específico do botão de login */
-    padding: 12px;
+/* Mensagem de erro */
+.login-erro {
+    background-color: #fee;
+    border: 2px solid #e74c3c;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    color: #e74c3c;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Formulário */
+.login-form {
+    margin-bottom: 20px;
+}
+
+.login-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 8px;
+    margin-top: 15px;
+}
+
+.login-form label:first-of-type {
+    margin-top: 0;
+}
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.login-form input[type="email"]:focus,
+.login-form input[type="password"]:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    outline: none;
+}
+
+.btn-entrar {
+    width: 100%;
+    padding: 14px;
     font-size: 16px;
-    margin-right: 0; /* Remove margem geral do submit */
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    margin-top: 20px;
 }
 
-.login-container input[type="submit"]:hover {
-    background-color: #1a252f;
+.btn-entrar:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(52, 152, 219, 0.4);
 }
 
+.link-voltar {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+    color: #3498db;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.link-voltar:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* Compatibilidade com mensagens antigas */
 .erro {
     color: #e74c3c;
     font-weight: bold;
     margin-bottom: 15px;
 }
 
-
 /* =============================== */
 /* Página: Index (index.php) */
 /* Estilos específicos para a listagem e filtros */
 /* =============================== */
 
-/* Estilo para o formulário de filtro no index */
+/* Container principal dos filtros - Compacto e Moderno */
 form.index-filter-form {
-     /* Sobrescreve o max-width e margin auto da regra 'form' geral para o alinhamento à esquerda */
-     max-width: 650px; /* Max-width específico para o formulário do index */
-     margin: 20px 0; /* Alinha à esquerda e adiciona margin-top/bottom */
-     /* Restante (background, padding, border-radius, box-shadow) vem da regra 'form' geral */
+    max-width: 600px; /* Compacto */
+    margin: 20px auto 30px auto; /* Centralizado */
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: none;
 }
 
-/* Estilo para as linhas com inputs pares (Flexbox) no formulário do index */
+/* Título dos filtros */
+.index-filter-form::before {
+    content: '🔍 Filtros de Busca';
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #3498db;
+}
+
+/* Grid responsivo para organizar os campos */
+.index-filter-form .form-row {
+    margin-bottom: 12px;
+}
+
+.index-filter-form .form-row label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #34495e;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Estilo moderno para inputs e selects */
+.index-filter-form input[type="text"],
+.index-filter-form input[type="number"],
+.index-filter-form select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #dee2e6;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+}
+
+.index-filter-form input[type="text"]:focus,
+.index-filter-form input[type="number"]:focus,
+.index-filter-form select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+    outline: none;
+    transform: translateY(-1px);
+}
+
+/* Estilo para as linhas com inputs pares */
 .index-filter-form .linha-horizontal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Área de botões */
+.index-filter-form .form-buttons-row {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #dee2e6;
     display: flex;
     gap: 10px;
-    align-items: flex-start;
+    justify-content: center;
+}
+
+/* Botão Filtrar - com gradiente */
+.index-filter-form input[type="submit"] {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(52,152,219,0.3);
+    transition: all 0.3s ease;
+    margin-right: 0;
+}
+
+.index-filter-form input[type="submit"]:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(52,152,219,0.4);
+}
+
+/* Link "Limpar Filtros" - destaque vermelho */
+.index-filter-form a {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    background-color: rgba(231,76,60,0.1);
+}
+
+.index-filter-form a:hover {
+    background-color: rgba(231,76,60,0.2);
+    transform: translateY(-1px);
+}
+
+/* Placeholders estilizados */
+.index-filter-form input::placeholder {
+    color: #95a5a6;
+    font-style: italic;
+}
+
+/* Responsivo para mobile */
+@media (max-width: 768px) {
+    .index-filter-form {
+        padding: 15px;
+        max-width: 95%;
+    }
+    
+    .index-filter-form .linha-horizontal {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .index-filter-form .form-buttons-row {
+        flex-direction: column;
+    }
+    
+    .index-filter-form input[type="submit"],
+    .index-filter-form a {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Estilos da Tabela na Página Index - Modernizada e Centralizada */
+
+/* Container da tabela centralizado */
+.conteudo > table,
+.conteudo > a + table {
+    max-width: 95%;
     width: 100%;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 10px;
+    overflow: visible;
 }
 
-/* Estilo para inputs/selects dentro das linhas Flexbox no formulário do index */
-.index-filter-form .linha-horizontal input,
-.index-filter-form .linha-horizontal select {
-    flex: 1; /* Fazem crescer e dividir o espaço */
-}
-
-/* Estilos da Tabela na Página Index */
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     background-color: #ffffff;
-    box-shadow: 0 0 5px #ddd;
-    border-radius: 8px;
-    box-sizing: border-box;
-    margin-top: 20px; /* Espaço acima da tabela */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 10px;
+    overflow: visible;
 }
 
-th, td {
+/* Cabeçalho da tabela - ESTILO FORTE */
+thead th,
+table > thead > tr > th,
+table th {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 14px 12px !important;
     text-align: left;
-    padding: 10px;
-    border-bottom: 1px solid #eee;
+    border: none !important;
+    position: relative;
+    z-index: 10;
 }
 
-th {
-    background-color: #f2f2f2;
+/* Links no cabeçalho da tabela - sempre brancos */
+thead th a,
+table > thead > tr > th a,
+table th a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+thead th a:hover,
+table > thead > tr > th a:hover,
+table th a:hover {
+    color: #e8f4fd !important;
+    text-decoration: underline !important;
+}
+
+/* Links visitados no cabeçalho - sempre brancos */
+thead th a:visited,
+table > thead > tr > th a:visited,
+table th a:visited {
+    color: #ffffff !important;
+}
+
+/* Primeira célula do cabeçalho com borda arredondada */
+th:first-child {
+    border-top-left-radius: 10px;
+}
+
+th:last-child {
+    border-top-right-radius: 10px;
+}
+
+/* Células do corpo */
+tbody td,
+table > tbody > tr > td,
+table td {
+    padding: 12px !important;
+    border-bottom: 1px solid #f0f0f0;
+    color: #2c3e50;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+/* Hover nas linhas */
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+tbody tr:hover td {
+    background-color: #f8f9fa;
+}
+
+/* Última linha sem borda inferior */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 10px;
+}
+
+tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+}
+
+/* Links da tabela */
+table a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+table a:hover {
+    color: #2980b9;
+    text-decoration: underline;
 }
 
 /* Larguras específicas para colunas da tabela */
@@ -355,18 +786,50 @@ th:nth-child(9), td:nth-child(9) { width: 10%; min-width: 120px; } /* Ações */
 
 /* =============================== */
 /* Página: Categorias (categorias.php) */
-/* Estilos específicos */
+/* Estilos específicos - Centralizado e Moderno */
 /* =============================== */
+
+/* Container centralizado para categorias */
+body.pagina-categorias .conteudo,
+body:has(h1:contains("Cadastro de Categorias")) .conteudo {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 5%;
+}
+
+/* Formulário de cadastro de categoria - compacto e centralizado */
+body:not(.index-filter-form) form:has(input[name="nome"]) {
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+/* Centralizar botão dentro do formulário de categorias */
+body:not(.index-filter-form) form:has(input[name="nome"]) input[type="submit"] {
+    display: block;
+    margin: 20px auto 0 auto;
+}
+
+/* Título de categorias cadastradas */
+h2 {
+    text-align: center;
+    margin: 30px 0 20px 0;
+}
 
 /* Estilos dos status de categoria */
 .ativo {
-    color: green;
+    color: #27ae60;
     font-weight: bold;
 }
 
 .inativo {
-    color: red;
+    color: #e74c3c;
     font-weight: bold;
+}
+
+/* Tabela de categorias - centralizada com espaçamento ajustado */
+table.categorias-table {
+    max-width: 70%; /* AJUSTE AQUI: 90%, 85%, 80% conforme preferir */
+    margin: 20px auto; /* AJUSTE AQUI: margem superior e inferior */
 }
 
 
@@ -495,52 +958,6 @@ form.filtros button {
     font-weight: bold;
 }
 
-.inativo {
-    color: red;
-    font-weight: bold;
-}
-
-/* Estilo específico para a tabela de Categorias */
-table.categorias-table { /* Alvo: tags table com a classe categorias-table */
-    width: 100%; /* Permite que ela ocupe até 100% do espaço disponível */
-    max-width: 80%; /* Defina a largura máxima desejada para a tabela de categorias */
-    margin: 20px auto; /* Centraliza a tabela e adiciona margem em cima/baixo */
-    margin-left: 5%
-}
-
-/* Ajuste das larguras das colunas para a tabela de Categorias */
-table.categorias-table th:nth-child(1),
-table.categorias-table td:nth-child(1) {
-    width: 10%; /* Largura para a coluna ID */
-    min-width: 50px;
-}
-
-table.categorias-table th:nth-child(2),
-table.categorias-table td:nth-child(2) {
-    /* Coluna Nome - Deixar flexível para ocupar o espaço restante */
-     width: auto;
-}
-
-table.categorias-table th:nth-child(3),
-table.categorias-table td:nth-child(3) {
-    width: 20%; /* Largura para a coluna Quantidade de Doces */
-    min-width: 80px;
-}
-
-table.categorias-table th:nth-child(4),
-table.categorias-table td:nth-child(4) {
-    width: 15%; /* Largura para a coluna Status */
-    min-width: 80px;
-}
-
-table.categorias-table th:nth-child(5),
-table.categorias-table td:nth-child(5) {
-    width: 25%; /* Largura para a coluna Ações */
-    min-width: 120px; /* Garante espaço para os links */
-}
-
-
-
 /* =============================== */
 /* Página: Catálogo (catalogo.php) */
 /* Estilos específicos */
@@ -657,7 +1074,7 @@ form.filtros button {
 }
 
 body.pagina-catalogo {
-    padding-top: 0px; /* Exemplo: Aumenta um pouco o espaço */
+    padding-top: 70px; /* Ajustado: apenas espaço para a barra de acessibilidade */
 }
 
 .produto .estoque-catalogo {
@@ -675,33 +1092,69 @@ body.pagina-catalogo {
 /* =============================== */
 
 .mensagem-sistema {
-    padding: 10px;
-    margin-bottom: 15px;
-    border-radius: 4px;
-    width: 680px;
+    max-width: 680px;
+    width: 90%;
+    margin: 0 auto 20px auto;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
     box-sizing: border-box;
-    margin-left: 5%; /* Ajuste este valor se 5% não for o ideal */
-
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 .mensagem-sistema.erro {
     color: #e74c3c;
     background-color: #fdd;
-    border: 1px solid #e74c3c;
+    border: 2px solid #e74c3c;
 }
 
 .mensagem-sistema.sucesso {
     color: #27ae60;
     background-color: #dfd;
-    border: 1px solid #27ae60;
+    border: 2px solid #27ae60;
 }
 
 body.pagina-editar-categoria .conteudo {
-    /* Remove o padding da regra .conteudo geral para esta página */
-    padding-left: 0%; /* Adiciona 5% de padding interno esquerdo */
-    padding-right: 0%; /* Adiciona 5% de padding interno direito */
-    padding-top: 0; /* Remove padding top se houver na regra geral */
-    padding-bottom: 0; /* Remove padding bottom se houver na regra geral */
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+body.pagina-editar-categoria .conteudo h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Título no dark mode - página de editar categoria */
+body.dark-mode.pagina-editar-categoria .conteudo h1 {
+    color: #ffffff !important;
+}
+
+body.pagina-editar-categoria .conteudo .mensagem-sistema {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+
+body.pagina-editar-categoria .conteudo form.aligned-left-form {
+    margin: 0 auto;
+    max-width: 600px;
+}
+
+body.pagina-editar-categoria .conteudo > a {
+    display: inline-block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 14px;
+    width: auto;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
 }
 
 
@@ -712,24 +1165,388 @@ body.pagina-editar-categoria .conteudo {
 /* =============================== */
 
 body.pagina-editar-doce .conteudo {
-    padding-left: 5%; /* Adiciona 5% de padding interno esquerdo */
-    padding-right: 5%; /* Adiciona 5% de padding interno direito */
+    max-width: 800px; /* Limita largura máxima */
+    margin: 0 auto; /* Centraliza */
+    padding: 20px;
 }
 
 body.pagina-editar-doce .conteudo h1 {
-   margin-left: 0; /* Remove margin-left da regra geral h1 */
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+/* Título no dark mode - página de editar */
+body.dark-mode.pagina-editar-doce .conteudo h1 {
+    color: #ffffff !important;
 }
 
 body.pagina-editar-doce .conteudo .mensagem-sistema {
-   margin-left: 0; /* Remove margin-left da regra geral .mensagem-sistema */
-   margin-right: 0; /* Remove margin-right da regra geral .mensagem-sistema */
-   max-width: 100%; /* Garantir que não cause overflow */
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    margin-bottom: 20px;
 }
-
 
 body.pagina-editar-doce .conteudo form.aligned-left-form {
-   margin-left: 0; /* Remove margin-left fixo da regra 'form' geral */
-   margin-right: auto; /* Garante que o formulário se alinhe à esquerda */
-
+    margin: 0 auto; /* Centraliza o formulário */
+    max-width: 600px; /* Mesma largura dos outros formulários */
 }
 
+/* Link de voltar na página de editar */
+body.pagina-editar-doce .conteudo > a {
+    display: inline-block;
+    text-align: center;
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 14px;
+    width: auto;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+/* =============================== */
+/* Página: Detalhes do Produto */
+/* Visual moderno similar ao catálogo */
+/* =============================== */
+
+/* Container principal */
+.produto-detalhes-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Breadcrumb - Navegação */
+.breadcrumb {
+    margin-bottom: 30px;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.breadcrumb a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: normal;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb span {
+    margin: 0 8px;
+}
+
+.breadcrumb .atual {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Layout em Grid - Imagem + Info lado a lado */
+.produto-detalhes {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+/* Coluna da Imagem */
+.produto-imagem-grande {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.produto-imagem-grande img {
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Coluna das Informações */
+.produto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Título do Produto */
+.produto-titulo {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Categoria com ícone */
+.produto-categoria {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.produto-categoria .icone {
+    font-size: 16px;
+}
+
+/* Preço em Destaque */
+.produto-preco-destaque {
+    font-size: 42px;
+    font-weight: 800;
+    color: #27ae60;
+    text-shadow: 0 2px 4px rgba(39,174,96,0.2);
+    margin: 10px 0;
+}
+
+/* Estoque */
+.produto-estoque {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    padding: 12px 0;
+    border-top: 2px solid #dee2e6;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.produto-estoque .estoque-quantidade {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* Descrição */
+.produto-descricao {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.produto-descricao h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0 0 15px 0;
+}
+
+.produto-descricao p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #495057;
+    margin: 0;
+}
+
+/* Ações - Botões */
+.produto-acoes {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-voltar-produto,
+.btn-editar-produto {
+    flex: 1;
+    padding: 14px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-voltar-produto {
+    background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(108,117,125,0.3);
+}
+
+.btn-voltar-produto:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #343a40 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(108,117,125,0.4);
+    text-decoration: none;
+}
+
+.btn-editar-produto {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(52,152,219,0.3);
+}
+
+.btn-editar-produto:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(52,152,219,0.4);
+    text-decoration: none;
+}
+
+/* Responsivo - Mobile */
+@media (max-width: 768px) {
+    .produto-detalhes {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 25px;
+    }
+    
+    .produto-titulo {
+        font-size: 26px;
+    }
+    
+    .produto-preco-destaque {
+        font-size: 34px;
+    }
+    
+    .produto-acoes {
+        flex-direction: column;
+    }
+    
+    .btn-voltar-produto,
+    .btn-editar-produto {
+        width: 100%;
+    }
+}
+
+/* =============================== */
+/* DARK MODE - Detalhes do Produto */
+/* =============================== */
+
+body.dark-mode .breadcrumb {
+    color: #adb5bd;
+}
+
+body.dark-mode .breadcrumb a {
+    color: #6db3f2;
+}
+
+body.dark-mode .breadcrumb .atual {
+    color: #e0e0e0;
+}
+
+body.dark-mode .produto-detalhes {
+    background: linear-gradient(135deg, #2d2d2d 0%, #1e1e1e 100%);
+}
+
+body.dark-mode .produto-imagem-grande {
+    background-color: #1a1a1a;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+body.dark-mode .produto-titulo {
+    color: #ffffff;
+}
+
+body.dark-mode .produto-categoria {
+    background-color: rgba(52,152,219,0.2);
+    color: #6db3f2;
+}
+
+body.dark-mode .produto-preco-destaque {
+    color: #5efc82;
+    text-shadow: 0 2px 4px rgba(94,252,130,0.3);
+}
+
+body.dark-mode .produto-estoque {
+    border-top-color: #404040;
+    border-bottom-color: #404040;
+}
+
+body.dark-mode .produto-estoque .estoque-quantidade {
+    color: #adb5bd;
+}
+
+body.dark-mode .produto-descricao {
+    background-color: #1a1a1a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .produto-descricao h3 {
+    color: #ffffff;
+}
+
+body.dark-mode .produto-descricao p {
+    color: #d0d0d0;
+}
+
+body.dark-mode .btn-voltar-produto {
+    background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+}
+
+body.dark-mode .btn-voltar-produto:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #495057 100%);
+}
+
+body.dark-mode .btn-editar-produto {
+    background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+    color: #ffffff !important;
+}
+
+body.dark-mode .btn-editar-produto:hover {
+    background: linear-gradient(135deg, #357abd 0%, #2868a8 100%);
+    color: #ffffff !important;
+}
+
+/* =============================== */
+/* Ajustes de tamanho para acessibilidade - Preço e Título */
+/* =============================== */
+
+/* Preço - Tamanho normal - 42px */
+.produto-preco-destaque {
+    font-size: 42px !important;
+}
+
+/* Preço - Tamanho pequeno - 85% de 42px = ~36px */
+body.font-pequeno .produto-preco-destaque {
+    font-size: 36px !important;
+}
+
+/* Preço - Tamanho grande - 120% de 42px = ~50px */
+body.font-grande .produto-preco-destaque {
+    font-size: 50px !important;
+}
+
+/* Preço - Tamanho extra grande - 140% de 42px = ~59px */
+body.font-extragrande .produto-preco-destaque {
+    font-size: 59px !important;
+}
+
+/* Título - Tamanho normal - 32px */
+.produto-titulo {
+    font-size: 32px !important;
+}
+
+/* Título - Tamanho pequeno - 85% de 32px = ~27px */
+body.font-pequeno .produto-titulo {
+    font-size: 27px !important;
+}
+
+/* Título - Tamanho grande - 120% de 32px = ~38px */
+body.font-grande .produto-titulo {
+    font-size: 38px !important;
+}
+
+/* Título - Tamanho extra grande - 140% de 32px = ~45px */
+body.font-extragrande .produto-titulo {
+    font-size: 45px !important;
+}

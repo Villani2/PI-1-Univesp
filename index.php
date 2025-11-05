@@ -129,12 +129,12 @@ function gerar_link_ordem($coluna, $texto, $ordem_atual, $direcao_atual) {
         </select>
     </div>
 
-    <div class="form-row form-buttons-row"> <input type="submit" value="Filtrar">
+    <div class="form-row form-buttons-row"> <input type="submit" value="Filtrar Produtos">
         <a href="index.php" style="margin-left: 10px;">Limpar Filtros</a>
     </div>
 </form>
 
-<a href="cadastrar.php">Cadastrar Produto</a> | <a href="categorias.php">Gerenciar categorias</a><br><br>
+<!-- <a href="cadastrar.php">Cadastrar Produto</a> | <a href="categorias.php">Gerenciar categorias</a><br><br> -->
 
 <table>
     <tr>
@@ -180,5 +180,5 @@ function gerar_link_ordem($coluna, $texto, $ordem_atual, $direcao_atual) {
     </tr>
     <?php } ?>
 </table>
-</body>
-</html>
+
+<?php include 'rodape.php'; ?>

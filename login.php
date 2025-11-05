@@ -31,22 +31,65 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Login - Distribuidora de Doces</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Distribuidora Estrela Real</title>
     <link rel="stylesheet" href="estilo.css">
+    <link rel="stylesheet" href="acessibilidade.css">
 </head>
 <body class="login">
 
-<div class="login-container">
-    <h2>Login</h2>
-    <?php if (!empty($erro)): ?>
-        <div class="erro"><?php echo $erro; ?></div>
-    <?php endif; ?>
-    <form method="POST" action="">
-        <input type="email" name="email" placeholder="E-mail" required>
-        <input type="password" name="senha" placeholder="Senha" required>
-        <input type="submit" value="Entrar">
-    </form>
+<!-- BARRA DE ACESSIBILIDADE -->
+<div class="barra-acessibilidade">
+    <div class="barra-acessibilidade-conteudo">
+        <button id="btn-dark-mode" class="btn-acessibilidade" aria-label="Ativar modo escuro">
+            🌙 Modo Escuro
+        </button>
+        
+        <span class="separador-acessibilidade"></span>
+        
+        <button id="btn-diminuir-fonte" class="btn-acessibilidade" aria-label="Diminuir tamanho da fonte">
+            A-
+        </button>
+        <button id="btn-resetar-fonte" class="btn-acessibilidade" aria-label="Resetar tamanho da fonte">
+            A
+        </button>
+        <button id="btn-aumentar-fonte" class="btn-acessibilidade" aria-label="Aumentar tamanho da fonte">
+            A+
+        </button>
+    </div>
 </div>
 
-</body>
-</html>
+<div class="login-box">
+    <h1>Distribuidora Estrela Real</h1>
+    <p class="login-subtitulo">Acesso Administrativo</p>
+    
+    <?php if (!empty($erro)): ?>
+        <div class="login-erro">
+            ⚠️ <?php echo htmlspecialchars($erro); ?>
+        </div>
+    <?php endif; ?>
+    
+    <form method="POST" action="" class="login-form">
+        <label for="email">E-mail</label>
+        <input type="email" 
+               id="email"
+               name="email" 
+               placeholder="Digite seu e-mail" 
+               required
+               autocomplete="email">
+        
+        <label for="senha">Senha</label>
+        <input type="password" 
+               id="senha"
+               name="senha" 
+               placeholder="Digite sua senha" 
+               required
+               autocomplete="current-password">
+        
+        <button type="submit" class="btn-entrar">Entrar no Sistema</button>
+    </form>
+    
+    <a href="catalogo.php" class="link-voltar">← Voltar para o Catálogo</a>
+</div>
+
+<?php include 'rodape.php'; ?>

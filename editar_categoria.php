@@ -116,5 +116,5 @@ if (!$categoria) {
     </form>
     <br><a href="categorias.php" class="btn-voltar">Voltar para edição de categorias</a>
 
-</div> </body>
-</html>
+</div> 
+<?php include 'rodape.php'; ?>

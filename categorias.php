@@ -34,9 +34,13 @@ $resultado = $conn->query($sql);
     <h1>Cadastro de Categorias</h1>
 
     <form method="POST">
-        <label>Nome da categoria:</label>
-        <input type="text" name="nome" required>
-        <input type="submit" value="Cadastrar" class="form-row form-buttons-row">
+        <div class="form-row">
+            <label>Nome da categoria:</label>
+            <input type="text" name="nome" required>
+        </div>
+        <div class="form-buttons-row">
+            <input type="submit" value="Cadastrar Categoria">
+        </div>
     </form>
 
     <?php if (isset($_SESSION['erro_exclusao'])): ?>
@@ -90,7 +94,5 @@ $resultado = $conn->query($sql);
         <?php endwhile; ?>
     </table>
     <br>
-    <a href="index.php" class="btn-voltar">Voltar para a Home</a>
-</body>
-
-</html>
+    <!-- <a href="index.php" class="btn-voltar">Voltar para a Home</a> -->
+<?php include 'rodape.php'; ?>
